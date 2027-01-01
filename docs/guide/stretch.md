@@ -1,63 +1,36 @@
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # True Stretch
 
-**Vào: TRUE STRETCH / STRETCH.** Chọn kiểu stretch với độ phân giải, app lo phần còn lại khi bạn bấm Play.
+True Stretch đổi màn hình sang độ phân giải bạn chọn khi chơi VALORANT và khôi phục độ phân giải ban đầu khi kết thúc phiên.
 
-::: warning Thử ngoài trận trước
-Màn hình có thể nháy, mất hình vài giây, hoặc màn phụ tắt. Ghi lại độ phân giải, Hz và màn chính trước khi thử. Đừng thử lần đầu trong trận rank.
+![Các nút chọn độ phân giải, Test và Khôi phục của True Stretch](/images/controls/vi/stretch.png)
+
+## Đổi độ phân giải khi đang trong trận
+
+Hai nút dưới đây dùng được khi bạn đã bật **Áp dụng khi PLAY** cho True Stretch và mở game bằng **PLAY VALORANT**.
+
+### Áp dụng trong game
+
+Nút này đổi độ phân giải hiện tại sang mức đang chọn trong ô **Độ phân giải có trên máy**. Ví dụ, bạn vào trận ở **1440 × 1080 (4:3)** và muốn chuyển sang **1920 × 1080 (16:9)**. Hãy nhấn **Alt + Tab** về HiddenDisplay, chọn **1920 × 1080** trong danh sách rồi bấm **Áp dụng trong game**. Bạn có thể làm tương tự với bất kỳ độ phân giải nào có trong danh sách.
+
+### Chuyển Original / Detected
+
+Nút này chuyển nhanh qua lại giữa độ phân giải màn hình trước khi mở game (**Original**) và mức bạn chọn trong HiddenDisplay (**Detected**). Ví dụ, màn hình ban đầu ở **1920 × 1080 (16:9)** và bạn chọn **1440 × 1080 (4:3)** để chơi. Khi đang ở 1440 × 1080, bấm **Chuyển Original / Detected** một lần để về 1920 × 1080. Bấm lần nữa để trở lại 1440 × 1080.
+
+## Hướng dẫn Fix viền đen ở trên và dưới
+
+<video controls playsinline preload="metadata" style="width: 100%; height: auto" :src="withBase('/videos/true-stretch-black-bars.mp4')" aria-label="Video hướng dẫn sửa viền đen ở trên và dưới trong VALORANT"></video>
+
+<small>Video được quay trên HiddenDisplay v2.3.0. Cách sửa viền đen trong bản 3.0 cũng tương tự.</small>
+
+1. **Trong HiddenDisplay**, chọn độ phân giải gốc của màn hình, chẳng hạn **1920 × 1080** cho màn Full HD hoặc **2560 × 1440** cho màn 2K, rồi bấm **Áp dụng trong game**.
+2. **Trong VALORANT**, mở cài đặt video, chuyển **Display Mode** sang **Fullscreen**. Nếu chỉnh được **Aspect Ratio Method**, chọn **Fill**, rồi bấm **Apply**.
+3. Chuyển **Display Mode** sang **Windowed Fullscreen**. Kiểm tra **Aspect Ratio Method** đang là **Fill** rồi mới bấm **Apply**.
+4. **Alt + Tab** về HiddenDisplay, chọn lại độ phân giải bạn muốn stretch rồi bấm **Áp dụng trong game**.
+
+::: tip Với màn hình tần số quét cao
+Sau trận gặp lỗi viền đen, hãy chuyển về độ phân giải gốc **trước khi thoát game**, rồi mở lại VALORANT. Cách này giúp bạn tránh phải chỉnh lại màn hình thủ công ngoài desktop.
 :::
-
-## Chọn kiểu nào?
-
-| Trong danh sách | Hợp với ai |
-| --- | --- |
-| **Freesize** | Muốn dùng độ phân giải có sẵn trên Windows, và đổi theo trạng thái trận. Đọc phần nhiều màn hình bên dưới. |
-| **1.45 Method (NVIDIA Only)** | Có NVIDIA và muốn một trong mấy mức 1.45 app liệt kê. Phải tạo độ phân giải trước. |
-| **.ini Method (NVIDIA/AMD) -Outdated-** | Kiểu cũ. Chữ **Outdated** là cảnh báo thật, đừng mặc định nó còn chạy với bản game hiện tại. |
-
-Không có kiểu nào hợp mọi GPU và mọi màn hình.
-
-## Dùng Freesize
-
-1. Đóng VALORANT, chọn **Phương pháp → Freesize**.
-2. Đọc hộp hỏi về E-date Enhancer. Chỉ dùng Stretch thì không cần bật tự khoá tướng.
-3. Chọn **Độ phân giải / Resolution**.
-4. Chưa thấy mức mình muốn thì bấm **Làm mới / Refresh**.
-5. Bật **Áp dụng khi bấm CHƠI VALORANT**, rồi bấm **CHƠI VALORANT**.
-6. Chờ game lên và app nhận ra trạng thái trận. Lúc ở lobby chưa chắc đã đổi ngay đâu.
-
-**Nhiều màn hình:** màn phụ có thể tắt trước khi game lên. Game chạy khoảng 10 giây thì màn chính cũng có thể nháy. Cứ để HiddenDisplay chạy; thoát game là nó thử trả màn hình về như cũ.
-
-**Lúc vào trận:** độ phân giải stretch đổi trễ khoảng 10 giây sau khi trạng thái Ingame. Ra trận cũng không về ngay.
-
-**Acc mới tinh:** để app làm xong lần mở/đóng game đầu tiên rồi làm theo thông báo. Nó bảo Play lại thì hãy bấm.
-
-### Thiếu độ phân giải?
-
-Nút **Thêm ĐP.GR (Hỗ trợ NVIDIA) / Add-res (NVIDIA Support)** mở NVIDIA Control Panel. Tạo mức mà màn hình và driver chấp nhận, quay lại bấm **Làm mới**. Đừng ép cái driver đã từ chối.
-
-## Dùng 1.45
-
-Tạo trước một độ phân giải trong NVIDIA Control Panel:
-
-| Mục tiêu | Mức trong app |
-| --- | --- |
-| **2088 × 1440** | Màn 2K |
-| **1568 × 1080** | Màn Full HD |
-| **1440 × 992** | Thay thế nếu phần cứng chịu được |
-| **1280 × 882** | Thay thế nếu phần cứng chịu được |
-
-Chọn **1.45 Method**, chọn đúng mức vừa tạo, bật áp dụng khi Play rồi mở game từ HiddenDisplay. Màn hình đổi *sau khi* game chạy, không phải lúc bạn bấm nút.
-
-## Đổi qua lại khi đang chơi
-
-Game đang chạy thì nhìn mấy dòng **Độ phân giải gốc / phát hiện / hiện tại**. Hai mức khác nhau thì có nút chuyển qua lại.
-
-Với Freesize, bấm **Bấm vào đây để đặt phím tắt** để tự đặt chuỗi. Xem dòng **Phím tắt hiện tại** chứ đừng đoán. Hộp ghi nhận tối đa 3 phím thường theo thứ tự, thêm Ctrl/Shift/Alt/Win nếu muốn. Enter lưu, Esc huỷ.
-
-Nút **Áp dụng** riêng của Freesize đổi desktop ngay lúc game đang chạy. Nó không phải nút bật/tắt áp dụng cho các lần Play sau.
-
-## Nút Kiểm tra / Test
-
-**Kiểm tra / Test đổi màn hình thật**, không phải xem trước. Chỉ bấm ngoài trận, đọc thông báo, và biết đường quay về trước khi bấm.
-
-Không muốn dùng nữa thì tắt nút áp dụng khi Play. Đang chơi thì cứ thoát game bình thường rồi chờ khôi phục. Màn hình chưa về đúng thì [làm theo hướng dẫn phục hồi](./troubleshooting.md).
